@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mini Dashboard IoT</title>
+
+    <!-- CSS via Django static -->
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+
+    <!-- JS via Django static -->
+    <script src="{% static 'dashboard.js' %}" defer></script>
+  </head>
+
+  <body>
+    <div class="main-container">
+      <header>
+        <h1>Dashboard IoT</h1>
+        <p>Température & Humidité – données DHT11 via API Django </p>
+      </header>
+
+      <div class="cards">
+
+        <!-- Carte Température -->
+        <div class="card" id="card-temperature">
+          <div>
+            <div class="card-title">Température</div>
+            <div class="card-subtitle">Dernière mesure reçue</div>
+            <div class="card-value" id="temp-value">-- °C</div>
+            <div class="card-time" id="temp-time">En attente de données…</div>
+          </div>
+
+          <div class="card-footer">
+            <button
+              class="button button-primary"
+              type="button"
+              onclick="window.location.href='{% url "graph_temp" %}'"
+            >
+              Voir graphe température
+            </button>
+          </div>
+        </div>
+
+        <!-- Carte Humidité -->
+        <div class="card" id="card-humidity">
+          <div>
+            <div class="card-title">Humidité</div>
+            <div class="card-subtitle">Dernière mesure reçue</div>
+            <div class="card-value" id="hum-value">-- %</div>
+            <div class="card-time" id="hum-time">En attente de données…</div>
+          </div>
+
+          <div class="card-footer">
+            <button
+              class="button button-primary"
+              type="button"
+              onclick="window.location.href='{% url "graph_hum" %}'"
+            >
+              Voir graphe humidité
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p class="info-text">
+        Actualisation automatique toutes les 5 secondes via <code>fetch('/latest/')</code>.
+      </p>
+    </div>
+  </body>
+</html>

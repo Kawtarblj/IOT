@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+
+  <head>
+    <meta charset="UTF-8" />
+    <title>Graphe Température</title>
+
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2" defer></script>
+
+    <!-- Script spécifique température -->
+    <script src="{% static 'graph_temp.js' %}" defer></script>
+  </head>
+
+  <!-- history.json (ou latest.json si tu préfères) -->
+  <body data-history-url="{% static 'data/history.json' %}">
+    <div class="main-container">
+      <header>
+        <h1>Graphe Température</h1>
+        <p>Données chargées depuis <code>static/data/history.json</code></p>
+      </header>
+
+      <div class="graph-container">
+        <div class="graph-header">
+          <div>
+            <h2>Température (°C)</h2>
+            <div class="graph-subtitle">Courbe temps → valeur</div>
+          </div>
+        </div>
+
+        <canvas id="tempChart" height="120"></canvas>
+
+        <div class="graph-actions">
+          <button
+            class="button button-secondary"
+            type="button"
+            onclick="window.location.href='{% url 'dashboard' %}'"
+          >
+            Retour
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
